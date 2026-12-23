@@ -1,0 +1,327 @@
+/* style.css
+   Order: colours, page, search area, filters, messages, result cards, phone. */
+
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('font.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1f1a2e;
+  --muted: #625c70;
+  --line: #e3dfe8;
+  --page: #fafafa;
+  --purple: #6d2a80;       /* darker FileSure purple, easy to read as text */
+  --purple-tint: #f5e9f8;
+}
+
+*, ::before { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1rem/1.5 'Hanken Grotesk', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+/* Keeps the search box, filters and cards on the same left and right edges */
+.page { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+main.page { padding-bottom: 48px; }
+
+[hidden] { display: none !important; }
+
+/* The first thing people see */
+.search-area { padding: 22px 0 24px; color: #fff; background: var(--purple); }
+/* Laptop: title and help text share one line. The box takes the full line below. */
+.search-area .page { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+.search-area h1 { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.search-area label { margin: 0 0 12px; font-size: 1.125rem; }
+
+.search-field { position: relative; width: 100%; }
+
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+#search-box {
+  display: block;
+  width: 100%;
+  height: 72px;
+  padding: 0 20px 0 62px;
+  font: inherit;
+  font-size: 1.5rem;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 12px;
+  appearance: none;
+}
+
+#search-box:focus { outline: 4px solid #d9a5e6; }
+
+/* Filters and the line above the results */
+.filters { display: grid; grid-template-columns: 220px 220px; gap: 12px; margin-top: 20px; }
+.filters label { display: block; }
+
+.filters select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #8d8699;
+  border-radius: 6px;
+}
+
+.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 44px; margin: 12px 0; }
+.summary p { margin: 0; overflow-wrap: anywhere; }
+
+#clear-filters {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--purple);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filters select:focus-visible,
+#clear-filters:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+/* A word was left out of the search */
+#notice {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+  background: #fdf0d5;
+  border-radius: 6px;
+}
+
+/* Nothing found: what to try next */
+.tips-title { margin: 0; font-weight: 600; }
+.tips ul { margin: 4px 0 0; padding-left: 20px; }
+
+/* Empty search box: examples to click */
+.examples { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.examples li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.examples span { width: 180px; color: var(--muted); }
+
+.example {
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--purple);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.example:hover { background: var(--purple-tint); }
+.example:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+/* One box holds all companies with the same name */
+.panel {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.group-title {
+  margin: 0;
+  padding: 12px 20px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Timeline: one dot for each company with the same name */
+.timeline { padding: 12px 20px 8px; border-bottom: 1px solid var(--line); }
+.timeline p { margin: 0 0 4px; color: var(--muted); }
+.timeline ol { display: flex; margin: 0; padding: 0; list-style: none; }
+.timeline li { position: relative; flex: 0 1 0; min-width: 96px; }
+
+/* The line from this dot to the next one */
+.timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 7px;
+  width: 100%;
+  height: 2px;
+  background: #d5d0dc;
+}
+
+.dot {
+  position: relative;
+  width: 100%;
+  min-height: 72px;
+  padding: 28px 4px 0 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: left;
+  vertical-align: top;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border: 3px solid var(--status);
+  border-radius: 50%;
+  transition: box-shadow 0.2s;
+}
+
+/* Same colours as the status on the card. Active is solid, the others are hollow,
+   so it also works for people who can't tell red from green. */
+.dot-active { --status: #1c8a50; }
+.dot-active::before { background: var(--status); }
+.dot-strike-off { --status: #c93030; }
+.dot-under-liquidation { --status: #c27803; }
+.dot-amalgamated { --status: #5b7290; }
+
+/* A dot and its card light up together */
+.dot.lit::before { box-shadow: 0 0 0 5px color-mix(in srgb, var(--status) 30%, white); }
+.dot.lit strong { color: var(--purple); }
+.card.lit { background: #faf1fc; }
+.card.lit .difference { background: #ecd8f2; } /* keeps the box visible on the lit card */
+.dot:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+.dot strong, .dot span { display: block; }
+.dot .state-code { display: none; }
+
+.group-title p { margin: 0; }
+.group-summary { font-weight: 600; color: var(--ink); }
+
+.cards { margin: 0; padding: 0; list-style: none; }
+
+/* One company */
+.card {
+  display: grid;
+  grid-template-columns: 1fr 265px;
+  gap: 24px;
+  padding: 18px 20px;
+  transition: background 0.2s;
+}
+
+.card + .card { border-top: 1px solid var(--line); }
+.card p { margin: 0; }
+
+/* The card picked on the timeline */
+.card:focus { outline: 3px solid var(--purple); outline-offset: -3px; border-radius: 8px; }
+
+.name { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+.old-name { color: var(--muted); }
+#old-results .old-name { color: var(--ink); font-weight: 600; } /* the reason it was found */
+
+/* Same name in the same state: easy to pick the wrong one, so it stands out */
+.difference {
+  width: fit-content;
+  padding: 8px 12px;
+  color: var(--purple);
+  background: var(--purple-tint);
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.card .difference { margin-top: 10px; }
+.difference strong { display: block; font-size: 1.1875rem; line-height: 1.3; }
+.difference span { color: var(--ink); }
+
+/* Same name, but the only one in its state */
+.card .only-one { margin-top: 4px; }
+.only-one strong { display: block; }
+
+/* Only one company has this name, so nothing to highlight */
+.card .place { margin-top: 4px; }
+.place strong { font-weight: 400; }
+
+.facts { font-size: 0.9375rem; }
+.capital { padding-top: 8px; }
+
+.status {
+  display: inline-block;
+  padding: 1px 10px;
+  font-weight: 600;
+  border-radius: 99px;
+}
+
+.active { color: #14613a; background: #e0f4e8; }
+.strike-off { color: #9b1c1c; background: #fde8e8; }
+.under-liquidation { color: #7d4a00; background: #fdf0d5; }
+.amalgamated { color: #374a63; background: #e8edf4; }
+
+.number { display: flex; align-items: center; justify-content: space-between; gap: 8px; white-space: nowrap; }
+
+.copy {
+  min-height: 30px;
+  padding: 0 10px;
+  font: inherit;
+  color: var(--purple);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.copy:hover { background: var(--purple-tint); }
+.copy:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+/* Not enough room for 7 full state names: show the state code ("RJ") */
+@media (max-width: 760px) {
+  .timeline { padding: 10px 16px 4px; }
+  .timeline li { min-width: 14%; } /* the biggest group has 7 companies */
+  .timeline li.with-month { min-width: 66px; }
+  .dot { min-height: 66px; font-size: 0.8125rem; }
+  .dot .state-name { display: none; }
+  .dot .state-code { display: block; }
+}
+
+/* Phone: cards in one column, bigger tap area for Copy */
+@media (max-width: 680px) {
+  .page { padding: 0 16px; }
+  .search-area { padding: 20px 0; }
+  .search-area h1 { font-size: 1.75rem; }
+  .search-area label { width: 100%; margin: 2px 0 12px; font-size: 1rem; }
+  .search-field svg { left: 14px; width: 24px; height: 24px; }
+  #search-box { height: 60px; padding: 0 12px 0 48px; font-size: 1.1875rem; }
+
+  /* State and Status on one line, half each, so results stay high up */
+  .filters { grid-template-columns: 1fr 1fr; margin-top: 12px; }
+  .filters select { padding: 0 2px 0 6px; text-overflow: ellipsis; }
+  .examples span { width: 100%; }
+  .summary { margin: 8px 0; }
+
+  .card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
+  .number { justify-content: start; }
+  .group-title { padding: 12px 16px; }
+  .difference { width: auto; }
+  .copy { min-height: 44px; }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search tests</title>
+</head>
+<body>
+  <h1>Search tests</h1>
+  <p id="summary">Running…</p>
+  <ol id="tests"></ol>
+
+  <script src="data.js"></script>
+  <script src="search.js"></script>
+  <script>
+    // The last 6 digits of every company each search must show, and no others.
+    const MANTHAN = ['100685', '104110', '125756', '137675', '147813', '157129', '175761'];
+    const SEARCHES = [
+      { type: 'mantan logistiks', current: MANTHAN, old: [] },
+      { type: 'logistics manthan', current: MANTHAN, old: [] },
+      { type: 'Manthan Logistics (P) Ltd.', current: MANTHAN, old: [] },
+      { type: 'M/s Manthan Logistics', current: MANTHAN, old: [] },
+      { type: 'quillon argo', current: ['100411', '130003', '136716', '158499'], old: ['163979'] },
+      { type: 'argo quillon', current: ['100411', '130003', '136716', '158499'], old: ['163979'] },
+      { type: 'harbourly electricals', current: ['114659', '121783', '145210', '151786'], old: ['100685', '169733', '180556'] },
+      { type: 'Everline Foods Pvt Ltd', current: [], old: ['100411'] },
+      { type: 'everline agro', current: ['146854', '151649', '174665'], old: ['176857'] },
+      { type: 'blue peak infra', current: ['100137', '150690', '173706'], old: [] },
+      { type: 'U63241UP2023PTC100000', current: ['100000'], old: [] },
+      { type: 'u63241up2032ptc100000', current: ['100000'], old: [] },
+      { type: 'xyzabc', current: [], old: [] },
+      { type: '', current: [], old: [] },
+    ];
+
+    // Nothing matches every word, so some words are left out.
+    const LEFT_OUT = [
+      { type: 'manthan logistics mumbai', leftOut: 'mumbai', current: MANTHAN },
+      { type: 'manthan logistics gujarat', leftOut: 'gujarat', current: MANTHAN },
+      { type: 'xyy', leftOut: '', current: [] },
+      { type: 'tata steels', leftOut: '', current: [] },
+      { type: 'reliance steels', leftOut: '', current: [] },
+    ];
+
+    // The "how is it different" line for some companies.
+    const LINES = [
+      { number: '104110', line: 'Only one in Karnataka | Started 25 Apr 1994' },
+      { number: '157129', line: 'Telangana, started 5 Dec 2000 | 1 more in Telangana, started 1997' },
+      { number: '147813', line: 'Rajasthan, started 19 Nov 2006 | 1 more in Rajasthan, started 2008' },
+      { number: '175761', line: 'Rajasthan, started 11 Jun 2008 | 1 more in Rajasthan, started 2006' },
+      { number: '151649', line: 'Gujarat, started 18 Nov 1987, number ends 151649 | 1 more in Gujarat, started 1987 (number ends 174665)' },
+      { number: '160417', line: 'Rajasthan, started 6 Apr 1991 | 3 more in Rajasthan, started 1993, 2004 and 2014' },
+    ];
+
+    const list = (companies) => companies.map(getNumberEnd).sort().join(' ');
+    let passed = 0;
+
+    function report(label, got, expected) {
+      const ok = got === expected;
+      if (ok) passed++;
+      const item = document.createElement('li');
+      item.textContent = ok ? `PASS: ${label}` : `FAIL: ${label}. Got: ${got}. Expected: ${expected}`;
+      document.querySelector('#tests').append(item);
+    }
+
+    loadCompanies().then((companies) => {
+      const data = prepareCompanies(companies);
+      report('600 companies loaded', String(companies.length), '600');
+      for (const test of SEARCHES) {
+        const { current, old } = searchCompanies(test.type, data);
+        report(`search "${test.type}"`, `${list(current)} / ${list(old)}`, `${test.current.join(' ')} / ${test.old.join(' ')}`);
+      }
+      for (const test of LEFT_OUT) {
+        const { current, leftOut } = searchWithoutSomeWords(test.type, data);
+        report(`left out of "${test.type}"`, `${leftOut.join(' ')} / ${list(current)}`, `${test.leftOut} / ${test.current.join(' ')}`);
+      }
+      for (const test of LINES) {
+        const company = companies.find((item) => getNumberEnd(item) === test.number);
+        const { main, detail } = company.difference;
+        report(`line for ${test.number}`, `${main} | ${detail}`, test.line);
+      }
+      document.querySelector('#summary').textContent = `${passed} of ${1 + SEARCHES.length + LEFT_OUT.length + LINES.length} passed`;
+    }).catch((error) => {
+      document.querySelector('#summary').textContent = `Could not run: ${error.message}`;
+    });
+  </script>
+</body>
+</html>

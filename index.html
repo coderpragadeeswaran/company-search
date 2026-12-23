@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company search</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="search-area">
+    <div class="page">
+      <h1>Find a company</h1>
+      <label for="search-box">Type its name, old name or company number</label>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="search-box" type="search" autocomplete="off" spellcheck="false" disabled>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+  <div class="filters">
+    <div>
+      <label for="state-filter">State</label>
+      <select id="state-filter" disabled></select>
+    </div>
+    <div>
+      <label for="status-filter">Status</label>
+      <select id="status-filter" disabled></select>
+    </div>
+  </div>
+
+  <p id="notice" role="status" hidden></p>
+
+  <div class="summary">
+    <p id="message" role="status">Loading companies…</p>
+    <button id="clear-filters" type="button" hidden>Clear filters</button>
+  </div>
+
+  <div id="help" hidden></div>
+
+  <div id="current-results"></div>
+
+  <h2 id="old-heading" hidden>Used this name before</h2>
+  <ul id="old-results" class="panel" hidden></ul>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
